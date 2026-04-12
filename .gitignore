@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pygame
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project
+*.py.bak

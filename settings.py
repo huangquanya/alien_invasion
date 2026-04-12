@@ -26,3 +26,5 @@ class Settings:
         self.fleet_drop_speed = 10
         # fleet_direction 为 1 表示向右移，为 -1 表示向左移
         self.fleet_direction = 1
+        # 子弹速度（稍微加快）
+        self.bullet_speed_factor = 1.5

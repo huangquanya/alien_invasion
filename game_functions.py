@@ -44,13 +44,25 @@ def check_events(ai_settings, screen, ship, bullets):
 
 
 def update_bullets(bullets):
-    """更新子弹的位置，并删除已消失的子弹"""
+    """更新子弹的位置，删除已消失的子弹"""
     # 更新子弹的位置
     bullets.update()
+
     # 删除已消失的子弹
     for bullet in bullets.copy():
         if bullet.rect.bottom <= 0:
             bullets.remove(bullet)
+
+
+def check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets):
+    """检测子弹与外星人的碰撞"""
+    # 删除发生碰撞的子弹和外星人
+    collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
+
+    # 如果外星人群全部被消灭，就新建一群
+    if len(aliens) == 0:
+        bullets.empty()
+        create_fleet(ai_settings, screen, ship, aliens)
 
 
 def get_number_aliens_x(ai_settings, alien_width):

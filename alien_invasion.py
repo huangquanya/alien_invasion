@@ -1,10 +1,10 @@
-"""《外星人入侵》游戏主文件（初始版本，事件循环和屏幕更新直接在各模块中，12.4终点）"""
+"""《外星人入侵》游戏主文件 - 12.5: 重构为使用 game_functions 模块"""
 
 import pygame
-import sys
 
 from settings import Settings
 from ship import Ship
+import game_functions as gf
 
 
 def run_game():
@@ -21,17 +21,8 @@ def run_game():
 
     # 开始游戏主循环
     while True:
-        # 监视键盘和鼠标事件
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit()
-
-        # 每次循环时都重绘屏幕
-        screen.fill(ai_settings.bg_color)
-        ship.blitme()
-
-        # 让最近绘制的屏幕可见
-        pygame.display.flip()
+        gf.check_events()
+        gf.update_screen(ai_settings, screen, ship)
 
 
 if __name__ == '__main__':

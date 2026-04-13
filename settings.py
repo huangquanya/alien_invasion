@@ -13,6 +13,8 @@ class Settings:
 
         # 飞船的设置
         self.ship_speed_factor = 1.5
+        # 飞船数量限制
+        self.ships_limit = 3
 
         # 子弹设置
         self.bullet_speed_factor = 1

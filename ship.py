@@ -42,3 +42,9 @@ class Ship:
     def blitme(self):
         """在指定位置绘制飞船"""
         self.screen.blit(self.image, self.rect)
+
+    def center_ship(self):
+        """将飞船居中在屏幕底部"""
+        self.center = self.screen_rect.centerx
+        self.rect.centerx = self.center
+        self.rect.bottom = self.screen_rect.bottom

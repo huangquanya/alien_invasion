@@ -22,6 +22,8 @@ def check_keydown_events(event, ai_settings, screen, ship, bullets):
         ship.moving_left = True
     elif event.key == pygame.K_SPACE:
         fire_bullet(ai_settings, screen, ship, bullets)
+    elif event.key == pygame.K_q:
+        sys.exit()
 
 
 def check_keyup_events(event, ship):
@@ -63,6 +65,39 @@ def check_bullet_alien_collisions(ai_settings, screen, ship, aliens, bullets):
     if len(aliens) == 0:
         bullets.empty()
         create_fleet(ai_settings, screen, ship, aliens)
+
+
+def ship_hit(ai_settings, screen, stats, ship, aliens, bullets):
+    """响应外星人撞到飞船"""
+    # 减少可用飞船数
+    stats.ships_left -= 1
+
+    if stats.ships_left > 0:
+        # 还有剩余飞船：重置场景
+        aliens.empty()
+        bullets.empty()
+        create_fleet(ai_settings, screen, ship, aliens)
+        ship.center_ship()
+        return True
+    else:
+        # 飞船用尽，游戏结束
+        return False
+
+
+def check_aliens_bottom(ai_settings, screen, stats, ship, aliens, bullets):
+    """检查是否有外星人到达了屏幕底端"""
+    screen_rect = screen.get_rect()
+    for alien in aliens.sprites():
+        if alien.rect.bottom >= screen_rect.bottom:
+            ship_hit(ai_settings, screen, stats, ship, aliens, bullets)
+            break
+
+
+def check_alien_ship_collisions(ai_settings, screen, stats, ship, aliens, bullets):
+    """检测外星人与飞船的碰撞"""
+    if pygame.sprite.spritecollideany(ship, aliens):
+        return ship_hit(ai_settings, screen, stats, ship, aliens, bullets)
+    return True
 
 
 def get_number_aliens_x(ai_settings, alien_width):
